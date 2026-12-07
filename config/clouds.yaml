@@ -21,7 +21,8 @@ mask:
   higal_on_contrast: 5.0e+21  # on-cloud: N(H2) >= field median + this [cm^-2]
   higal_off_contrast: 0.0     # off-cloud: N(H2) <= field median + this [cm^-2]
   on_max_reff: 4.0            # on-cloud stars must lie within this many R_eff of centre
-  off_min_reff: 2.0           # off-cloud stars at >= this many R_eff from centre
+  off_min_reff: 2.0           # off-cloud stars at >= this many R_eff from centre...
+  off_min_deg_cap: 0.08       # ...capped at this radius [deg] so large clouds keep off stars in the map
 
 extinction:
   # Map value -> A_V the cloud adds to a background star (used by the map-informed fit).

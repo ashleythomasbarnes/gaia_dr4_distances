@@ -87,8 +87,13 @@ def predicted_av(mask: dict, vals: np.ndarray, ext: dict) -> np.ndarray:
     return 2.0 * vals / float(ext["nh_per_av"])
 
 
-def classify(stars: Table, cloud: Cloud, mask: dict, on_max_reff: float, off_min_reff: float) -> Table:
-    """Add columns mask_val, r_reff (angular distance / R_eff) and region in {'on','off',''}."""
+def classify(stars: Table, cloud: Cloud, mask: dict, on_max_reff: float, off_min_reff: float,
+             off_min_deg_cap: float | None = None) -> Table:
+    """Add columns mask_val, r_reff (angular distance / R_eff) and region in {'on','env','off',''}.
+
+    off_min_deg_cap: cap (deg) on the off-cloud exclusion radius, so large clouds (R_eff ~0.2 deg)
+    still have off-cloud stars inside the ~0.5 deg extinction maps.
+    """
     vals = mask["values"]
     c0 = SkyCoord(l=cloud.glon * u.deg, b=cloud.glat * u.deg, frame="galactic")
     cs = SkyCoord(l=np.asarray(stars["l"], float) * u.deg, b=np.asarray(stars["b"], float) * u.deg,
@@ -98,7 +103,10 @@ def classify(stars: Table, cloud: Cloud, mask: dict, on_max_reff: float, off_min
     # 'env': cloud envelope between the off and on thresholds (lower column, more background stars)
     region[(vals > mask["off"]) & (vals < mask["on"]) & (r_reff <= on_max_reff)] = "env"
     region[(vals >= mask["on"]) & (r_reff <= on_max_reff)] = "on"
-    region[(vals <= mask["off"]) & (r_reff >= off_min_reff)] = "off"
+    off_min = off_min_reff
+    if off_min_deg_cap is not None:
+        off_min = min(off_min_reff, off_min_deg_cap / cloud.reff_deg)
+    region[(vals <= mask["off"]) & (r_reff >= off_min)] = "off"
     stars["mask_val"] = vals
     stars["r_reff"] = r_reff
     stars["region"] = region

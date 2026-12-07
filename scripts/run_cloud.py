@@ -67,7 +67,7 @@ def main():
     t = query_gaia_dr4(cloud, radius, cfg["paths"]["cache"], refresh=args.refresh)
     t = add_distances(t, D["ruwe_max"], D["min_plx_snr"], D["apply_parallax_bias"])
     mask = build_mask(cloud, cfg, t)
-    t = classify(t, cloud, mask, M["on_max_reff"], M["off_min_reff"])
+    t = classify(t, cloud, mask, M["on_max_reff"], M["off_min_reff"], M.get("off_min_deg_cap"))
     print(f"{len(t)} Gaia DR4 sources; mask={M['source']} on>={mask['on']:.3g} off<={mask['off']:.3g}; "
           + ", ".join(f"{r}={int(np.sum(np.asarray(t['region']) == r))}" for r in ("on", "env", "off")))
 

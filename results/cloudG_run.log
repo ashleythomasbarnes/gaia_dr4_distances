@@ -1,0 +1,19 @@
+/opt/homebrew/Caskroom/miniforge/base/envs/astro/lib/python3.13/site-packages/matplotlib/axes/_axes.py:4238: RuntimeWarning: invalid value encountered in add
+  low, high = dep + np.vstack([-(1 - lolims), 1 - uplims]) * err
+/opt/homebrew/Caskroom/miniforge/base/envs/astro/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
+Cloud G G034.77-00.55: l=34.77 b=-0.55 v=(35, 45) D=2.9 kpc R_eff=3.06 pc (3.63 arcmin)
+kinematic (flat curve, v=40.0): near=2.47 far=10.92 tangent=6.69 kpc
+INFO: Query finished. [astroquery.utils.tap.core]
+7973 Gaia DR4 sources; mask=msd on>=0.03 off<=0.01; on=1146, env=1872, off=3024
+UKIDSS GPS: 198439 sources, 7716 matched to Gaia
+fit gspphot/ag/on          N= 582 d_c=8.20 (+2.58 -2.59) mode=6.25 best={'d_c': 0.2, 'dA': 0.0, 'sigma_int': 0.75} lnB=-0.4
+fit gspphot/aks/on         N= 582 d_c=8.22 (+2.57 -2.57) mode=6.25 best={'d_c': 0.2, 'dA': 0.0, 'sigma_int': 0.1} lnB=-0.5
+fit gspphot/ag/env         N= 877 d_c=7.87 (+2.81 -2.81) mode=4.55 best={'d_c': 1.0999999999999999, 'dA': 0.05, 'sigma_int': 0.75} lnB=-0.4
+fit plx/ag/on              N= 342 d_c=7.44 (+3.10 -3.10) mode=3.85 best={'d_c': 2.05, 'dA': 0.4, 'sigma_int': 0.5} lnB=-0.3
+map-informed gspphot/ag/on          N= 582 dA_pred~7.3  d_c > 3.40 (95%), > 5.93 (68%); median 7.54; P(d_c<2 kpc)=0.000
+map-informed gspphot/aks/on         N= 582 dA_pred~1.0  d_c > 4.76 (95%), > 6.87 (68%); median 8.23; P(d_c<2 kpc)=0.000
+map-informed gspphot/ag/env         N= 877 dA_pred~3.0  d_c > 4.21 (95%), > 6.43 (68%); median 7.91; P(d_c<2 kpc)=0.000
+map-informed plx/ag/on              N= 342 dA_pred~7.5  d_c > 3.52 (95%), > 5.98 (68%); median 7.57; P(d_c<2 kpc)=0.000
+figures -> /Users/abarnes/GitHub/IRDCs/gaia_dr4_distances/figures/cloudG
+summary -> /Users/abarnes/GitHub/IRDCs/gaia_dr4_distances/results/cloudG_summary.json

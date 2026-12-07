@@ -67,6 +67,36 @@ Input maps are read from the shared IRDC data folder (`paths.data_root` in
   the last usable star.
 - DR4 parallax errors are 2–3× smaller than DR2 for the same stars.
 
+## All ten clouds (Dec 2026, `scripts/run_all.sh`)
+`figures/summary_all_clouds.png` (table: `results/all_clouds_summary.csv`) shows, per cloud, the kinematic
+near/far distances, the Barnes+23 adopted distance, literature values, and the map-informed 95% / 68% lower limits
+from the four fit variants.
+
+| cloud | kin. near / far | Barnes+23 | d_c 95% lower limits (4 variants) [kpc] |
+|---|---|---|---|
+| A | 4.15 / 11.28 | 4.8 | 4.4–6.2 |
+| B | 2.27 / 13.11 | 2.4 | 4.9–6.4 |
+| C | 4.32 / 10.02 | 5.0 | 5.7–7.4 |
+| D | 4.67 / 9.65 | 5.7 | 5.7–7.4 |
+| E | 4.41 / 9.89 | 5.1 | 5.9–7.2 |
+| F | 3.35 / 10.10 | 3.7 | 3.3–3.8 |
+| G | 2.47 / 10.92 | 2.9 | 3.4–4.8 |
+| H | 2.62 / 10.66 | 2.9 | 3.0–4.2 |
+| I | 2.64 / 10.04 | 2.7 | 2.4–3.7 |
+| J | 1.61 / 8.18 | 1.8 | 1.2–1.9 |
+
+**Do not read these as near/far determinations yet.** No cloud shows a jump at the IRDC.
+- **The limits for A–E (and B) exceed the near distance, but this is very likely a mask systematic, not evidence
+  for the far distance.** For large clouds, Σ ≥ 0.03 within 4 R_eff covers a large, patchy area: 1,700–4,500 GSP-Phot
+  stars, many in diffuse outlying Σ patches. Stars at 4–5 kpc with foreground-like A there push the limit out.
+  Next step: tighten the on-region (r ≤ 1–2 R_eff, higher Σ threshold, connected component only) and check
+  that the limits are stable.
+- **The free-fit "detections" at ≈ 0.3–1.3 kpc (C, E, H, A, J; lnB up to 74) are not the IRDCs.** They come from a
+  ~0.1–0.3 mag on − off offset from ~1 kpc onward, i.e. different foreground extinction along the on and off
+  sightlines. Thousands of stars make even small offsets highly "significant".
+- The small/compact clouds (F, G, H, I, J) give limits close to the near distance, consistent with it.
+  The Cloud F conclusion above stands.
+
 ## Caveats / known systematics
 - **Opaque cores**: essentially no Gaia stars lie behind Σ ≳ 0.03. The information comes from the
   envelope and from *absence* (lower limits), not from a detected jump.
@@ -87,7 +117,7 @@ Input maps are read from the shared IRDC data folder (`paths.data_root` in
   with a giant-branch prior (a Marshall et al.-style or Zucker et al.-style per-star fit), instead of
   only the Gaia GSP-Phot extinctions.
 - Add the Bayestar19 cross-check (`pip install dustmaps`, web query; covers l = 34).
-- Run all ten clouds and compare the lower limits with the near/far kinematic distances.
+- Make the on-cloud mask robust for large clouds (see the all-cloud section) and rerun A–E.
 - Consider StarHorse-style DR4 distances once they are released.
 
 ## Layout
@@ -95,6 +125,8 @@ Input maps are read from the shared IRDC data folder (`paths.data_root` in
 config/clouds.yaml      sample table (Barnes+23) + mask/extinction/pipeline settings
 src/irdc_gaia/          config, query, masks, distances, kinematic, jumpfit, plots
 scripts/run_cloud.py    end-to-end pipeline for one cloud
+scripts/run_all.sh      all clouds (3 in parallel, ~70 min) + summary plot
+scripts/summary_plot.py all-cloud summary figure + CSV
 figures/cloudX/         PNG + PDF diagnostics
 results/                JSON summaries (+ run log)
 ```

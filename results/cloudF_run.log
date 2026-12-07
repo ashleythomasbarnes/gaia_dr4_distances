@@ -1,14 +1,16 @@
+/opt/homebrew/Caskroom/miniforge/base/envs/astro/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1593: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a,
 Cloud F G034.43+00.24: l=34.43 b=0.24 v=(52, 62) D=3.7 kpc R_eff=3.5 pc (3.25 arcmin)
 kinematic (flat curve, v=57.0): near=3.35 far=10.10 tangent=6.72 kpc
-8661 Gaia DR4 sources; mask=msd on>=0.03 off<=0.01; on=589, env=1639, off=3546
+8661 Gaia DR4 sources; mask=msd on>=0.03 off<=0.01; on=589, env=1639, off=4019
 UKIDSS GPS: 196831 sources, 8378 matched to Gaia
-fit gspphot/ag/on          N= 213 d_c=7.62 (+2.98 -2.98) mode=3.90 best={'d_c': 1.3499999999999996, 'dA': 0.1, 'sigma_int': 0.75} lnB=-0.3
-fit gspphot/aks/on         N= 213 d_c=7.73 (+2.90 -2.90) mode=3.90 best={'d_c': 2.1499999999999995, 'dA': 0.05, 'sigma_int': 0.1} lnB=-0.3
-fit gspphot/ag/env         N= 587 d_c=7.34 (+3.17 -3.18) mode=0.45 best={'d_c': 0.44999999999999996, 'dA': 0.1, 'sigma_int': 0.75} lnB=-0.2
-fit plx/ag/on              N=  90 d_c=2.63 (+4.26 -0.61) mode=2.05 best={'d_c': 2.05, 'dA': 1.05, 'sigma_int': 0.35} lnB=1.0
-map-informed gspphot/ag/on          N= 213 dA_pred~7.3  d_c > 3.91 (95%), > 6.21 (68%); median 7.74; P(d_c<2 kpc)=0.000
-map-informed gspphot/aks/on         N= 213 dA_pred~1.0  d_c > 3.86 (95%), > 6.18 (68%); median 7.72; P(d_c<2 kpc)=0.000
-map-informed gspphot/ag/env         N= 587 dA_pred~2.7  d_c > 3.26 (95%), > 5.36 (68%); median 7.11; P(d_c<2 kpc)=0.000
-map-informed plx/ag/on              N=  90 dA_pred~6.6  d_c > 3.23 (95%), > 5.72 (68%); median 7.39; P(d_c<2 kpc)=0.000
+fit gspphot/ag/on          N= 213 d_c=7.59 (+3.00 -3.00) mode=3.90 best={'d_c': 1.3499999999999996, 'dA': 0.05, 'sigma_int': 0.75} lnB=-0.3
+fit gspphot/aks/on         N= 213 d_c=7.72 (+2.91 -2.91) mode=3.90 best={'d_c': 2.6999999999999993, 'dA': 0.15000000000000002, 'sigma_int': 0.1} lnB=-0.3
+fit gspphot/ag/env         N= 587 d_c=7.70 (+2.93 -2.93) mode=4.65 best={'d_c': 0.44999999999999996, 'dA': 0.1, 'sigma_int': 0.75} lnB=-0.3
+fit plx/ag/on              N=  90 d_c=2.58 (+3.92 -0.57) mode=2.05 best={'d_c': 2.05, 'dA': 1.05, 'sigma_int': 0.35} lnB=1.1
+map-informed gspphot/ag/on          N= 213 dA_pred~7.3  d_c > 3.84 (95%), > 6.16 (68%); median 7.71; P(d_c<2 kpc)=0.000
+map-informed gspphot/aks/on         N= 213 dA_pred~1.0  d_c > 3.83 (95%), > 6.15 (68%); median 7.70; P(d_c<2 kpc)=0.000
+map-informed gspphot/ag/env         N= 587 dA_pred~2.7  d_c > 3.30 (95%), > 5.56 (68%); median 7.26; P(d_c<2 kpc)=0.000
+map-informed plx/ag/on              N=  90 dA_pred~6.6  d_c > 3.25 (95%), > 5.74 (68%); median 7.40; P(d_c<2 kpc)=0.000
 figures -> /Users/abarnes/GitHub/IRDCs/gaia_dr4_distances/figures/cloudF
 summary -> /Users/abarnes/GitHub/IRDCs/gaia_dr4_distances/results/cloudF_summary.json
