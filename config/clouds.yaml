@@ -1,0 +1,62 @@
+# ALMA-IRDC sample (Barnes et al. 2023, Table 1) + pipeline settings.
+# Distances in kpc, velocities in km/s, R_eff in pc, mass in Msun.
+
+paths:
+  # Root of the shared IRDC data folder (Dropbox). Override with env var IRDC_DATA_ROOT.
+  data_root: ~/Library/CloudStorage/Dropbox/Data/Galactic/ALMA/IRDC/data
+  higal_tiles: herschel/rawcutouts/cdense_raw      # l0XX_cdens.fits, N(H2) in 1e20 cm^-2
+  msd_maps: ext                                    # cloudX.msd.fits, Sigma in g cm^-2 (header BUNIT is wrong)
+  old_gaia: gaia                                   # cloudX.fits, 2020 Gaia DR2 extraction
+
+galaxy:            # rotation curve for kinematic distances (flat; Reid+2019-like)
+  R0_kpc: 8.15
+  Theta0_kms: 236.0
+
+mask:
+  # 'msd' (cloud-specific MIR extinction Sigma map; default) or 'higal' (whole-sightline N(H2)).
+  # NB: YAML needs a sign in the exponent (1.0e+22), otherwise it parses as a string.
+  source: msd
+  msd_on: 0.03                # on-cloud: Sigma >= this [g cm^-2]  (~A_V 6.4, A_G ~5 mag)
+  msd_off: 0.01               # off-cloud: Sigma <= this [g cm^-2]
+  higal_on_contrast: 5.0e+21  # on-cloud: N(H2) >= field median + this [cm^-2]
+  higal_off_contrast: 0.0     # off-cloud: N(H2) <= field median + this [cm^-2]
+  on_max_reff: 4.0            # on-cloud stars must lie within this many R_eff of centre
+  off_min_reff: 2.0           # off-cloud stars at >= this many R_eff from centre
+
+extinction:
+  # Map value -> A_V the cloud adds to a background star (used by the map-informed fit).
+  # Sigma: N_H = Sigma / (1.4 m_H); N_H / A_V = 2.0e21 cm^-2 mag^-1  ->  A_V = 213.7 * Sigma
+  av_per_sigma: 213.7
+  nh_per_av: 2.0e+21
+  # A_lambda / A_V for the GSP-Phot tracers (approximate; Cardelli/Fitzpatrick-like, R_V=3.1)
+  over_av: {ag: 0.789, ebpminrp: 0.417, aks: 0.112}
+
+defaults:
+  radius_deg: 0.25          # Gaia cone radius around cloud centre
+  ruwe_max: 1.4
+  min_plx_snr: 5.0          # for parallax-based distances
+  gsp_min_plx_snr: 2.0      # GSP-Phot sample: require parallax S/N >= this (null = no cut)
+  apply_parallax_bias: true # parallax_corr = parallax - tentative_parallax_bias
+  dmax_kpc: 12.0
+
+clouds:
+  A: {id: G018.82-00.28, glon: 18.82, glat: -0.28, v: [59, 69], D: 4.8, Reff: 10.4,  M: 18500}
+  B: {id: G019.27+00.07, glon: 19.27, glat:  0.07, v: [22, 32], D: 2.4, Reff: 2.71,  M: 2200}
+  C: {id: G028.37+00.07, glon: 28.37, glat:  0.07, v: [73, 83], D: 5.0, Reff: 15.4,  M: 53200}
+  D: {id: G028.53-00.25, glon: 28.53, glat: -0.25, v: [81, 91], D: 5.7, Reff: 16.9,  M: 74300}
+  E: {id: G028.67+00.13, glon: 28.67, glat:  0.13, v: [75, 85], D: 5.1, Reff: 11.5,  M: 28700}
+  F:
+    id: G034.43+00.24
+    glon: 34.43
+    glat: 0.24
+    v: [52, 62]
+    D: 3.7
+    Reff: 3.5
+    M: 4460
+    literature:   # distance markers drawn on plots [kpc]
+      - {label: "maser VERA (K+11)", d: 1.56, err: [0.11, 0.12]}
+      - {label: "maser VLBA (2023)", d: 3.03, err: [0.16, 0.18]}
+  G: {id: G034.77-00.55, glon: 34.77, glat: -0.55, v: [35, 45], D: 2.9, Reff: 3.06,  M: 3300}
+  H: {id: G035.39-00.33, glon: 35.39, glat: -0.33, v: [38, 48], D: 2.9, Reff: 9.69,  M: 16700}
+  I: {id: G038.95-00.47, glon: 38.95, glat: -0.47, v: [38, 48], D: 2.7, Reff: 3.73,  M: 2700}
+  J: {id: G053.11+00.05, glon: 53.11, glat:  0.05, v: [17, 27], D: 1.8, Reff: 0.755, M: 200}

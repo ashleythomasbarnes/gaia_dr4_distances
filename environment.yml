@@ -1,0 +1,16 @@
+# Minimal environment. The existing conda env `astro` already satisfies this
+# (dustmaps is optional, only for --bayestar).
+name: irdc-gaia
+channels: [conda-forge]
+dependencies:
+  - python>=3.11
+  - numpy
+  - scipy
+  - astropy>=6
+  - astroquery
+  - matplotlib
+  - reproject
+  - pyyaml
+  - pip
+  - pip:
+      - dustmaps   # optional
